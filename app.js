@@ -1,5 +1,5 @@
 import {
-  CULTURES, FIGURES, conceptsFor, pickName, randomCulture, relatedness, relatednessLabel,
+  CULTURES, FIGURES, betterElsewhere, conceptsFor, pickName, randomCulture, relatedness, relatednessLabel,
   slugify, uniquenessScore, uniquenessLabel,
 } from './engine.js';
 
@@ -22,6 +22,7 @@ const els = {
   desc: $('#result-desc'),
   uniq: $('#uniq-score'),
   rel: $('#rel-score'),
+  elsewhere: $('#elsewhere'),
   again: $('#again-btn'),
   save: $('#save-btn'),
   copy: $('#copy-btn'),
@@ -150,6 +151,11 @@ function generate(mode) {
   state.shown.add(pick.figure.n);
 
   const entry = { figure: pick.figure, prompt: mode.prompt, relatedness: pick.relatedness };
+  if (mode.culture && mode.prompt) {
+    entry.elsewhere = betterElsewhere(mode.prompt, {
+      culture: mode.culture, score: pick.relatedness.score, exclude: state.shown,
+    });
+  }
   show(entry);
   state.history.unshift(entry);
   state.history = state.history.slice(0, 12);
@@ -169,6 +175,8 @@ function show(entry) {
 
   els.culture.textContent = cultureLabel(f.c);
   els.name.textContent = f.n;
+  els.name.classList.toggle('long', f.n.length > 9 && f.n.length <= 12);
+  els.name.classList.toggle('xlong', f.n.length > 12);
   els.slug.textContent = slug;
   els.desc.textContent = f.d;
   els.copy.querySelector('.copy-label').textContent = 'Copy';
@@ -179,12 +187,17 @@ function show(entry) {
     detail = 'Add a description to see how well it fits.';
   } else if (r.score === null) {
     detail = 'We couldn’t spot themes in your description, so this one’s on instinct.';
-  } else if (r.matched.length) {
-    detail = 'Shares: ' + r.matched.map(t => `<span class="concept">${t}</span>`).join(' ');
+  } else if (r.matched.length || r.story?.length) {
+    const chips = (xs) => xs.map(t => `<span class="concept">${escapeHtml(t)}</span>`).join(' ');
+    const bits = [];
+    if (r.matched.length) bits.push('Shares: ' + chips(r.matched.slice(0, 4)));
+    if (r.story?.length) bits.push('Its story mentions: ' + chips(r.story.slice(0, 3)));
+    detail = bits.join('<br>');
   } else {
     detail = 'No shared themes, but sometimes contrast is the point.';
   }
   setScore(els.rel, r.score, relatednessLabel(r.score), detail);
+  renderElsewhere(entry);
 
   updateSaveBtn();
   checkUniqueness(slug);
@@ -211,6 +224,33 @@ function setScore(el, score, label, detailHtml) {
   }
   el.querySelector('.score-label').textContent = label;
   el.querySelector('.score-detail').innerHTML = detailHtml;
+}
+
+// When the chosen mythology only has a loose fit, point to a closer one.
+function renderElsewhere(entry) {
+  const alt = entry.elsewhere;
+  els.elsewhere.hidden = !alt;
+  els.elsewhere.innerHTML = '';
+  if (!alt) return;
+  const p = document.createElement('p');
+  p.textContent = `${cultureLabel(entry.figure.c)} doesn’t have a close match. Closer fit in ${cultureLabel(alt.f.c)}:`;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.innerHTML = `${escapeHtml(alt.f.n)} <small>${alt.r.score}% related</small>`;
+  b.addEventListener('click', () => {
+    selectCulture(alt.f.c, false);
+    const mode = { prompt: entry.prompt, culture: alt.f.c };
+    state.lastMode = mode;
+    state.shownFor = `${mode.prompt}::${mode.culture}`;
+    state.shown = new Set([alt.f.n]);
+    const next = { figure: alt.f, prompt: entry.prompt, relatedness: alt.r };
+    show(next);
+    state.history.unshift(next);
+    state.history = state.history.slice(0, 12);
+    renderHistory();
+  });
+  els.elsewhere.append(p, b);
 }
 
 /* ---------- uniqueness (GitHub + npm) ---------- */

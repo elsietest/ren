@@ -197,6 +197,10 @@ fieldset.cultures legend { font-weight: 800; margin-bottom: 10px; padding: 0; }
   display: flex; gap: 14px; align-items: flex-start;
   background: var(--cream); border: 2px solid var(--ink); border-radius: 18px; padding: 14px;
 }
+.score, .score-text { min-width: 0; }
+.score-detail { overflow-wrap: anywhere; }
+.result-name.long { font-size: clamp(36px, 5.2vw, 54px); }
+.result-name.xlong { font-size: clamp(30px, 4.2vw, 44px); }
 .gauge { position: relative; width: 76px; height: 76px; flex: none; }
 .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .gauge circle { fill: none; stroke-width: 12; }
@@ -221,6 +225,14 @@ fieldset.cultures legend { font-weight: 800; margin-bottom: 10px; padding: 0; }
 .score[data-tier="high"] .fill { stroke: #4aa985; }
 .score[data-tier="mid"] .fill { stroke: var(--lav-600); }
 .score[data-tier="low"] .fill { stroke: #d9718b; }
+
+.elsewhere {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin-top: 14px; padding: 10px 14px;
+  background: #fff8e4; border: 2px dashed var(--ink); border-radius: 14px; font-size: 14px;
+}
+.elsewhere p { margin: 0; font-weight: 700; }
+.elsewhere[hidden] { display: none; }
 
 .result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 

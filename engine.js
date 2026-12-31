@@ -418,6 +418,111 @@ const KEYWORDS = {
   site: { home: 0.6, craft: 0.4 },
   portal: { gate: 1, travel: 0.6, magic: 0.4 },
   hub: { connection: 1, crossroads: 0.8, home: 0.4 },
+  // everyday & domain words (so non-jargon descriptions still land)
+  password: { guard: 1, magic: 0.5, truth: 0.4 },
+  passkey: { gate: 1, guard: 0.8 },
+  credential: { guard: 1, truth: 0.7, gate: 0.5 },
+  tls: { protection: 0.9, guard: 0.7, magic: 0.4 },
+  ssl: { protection: 0.9, guard: 0.7, magic: 0.4 },
+  rotat: { change: 1, time: 0.6, sun: 0.3 },
+  renewal: { rebirth: 1, time: 0.5 },
+  lock: { guard: 1, gate: 0.8 },
+  unlock: { gate: 1, magic: 0.5 },
+  shield: { protection: 1, guard: 0.8 },
+  task: { order: 0.8, craft: 0.7 },
+  todo: { order: 0.8, memory: 0.6 },
+  kanban: { order: 1, craft: 0.5, sight: 0.4 },
+  board: { order: 0.6, sight: 0.5 },
+  ticket: { record: 0.7, order: 0.6 },
+  issue: { record: 0.6, chaos: 0.4, healing: 0.3 },
+  plan: { order: 0.8, prophecy: 0.5, time: 0.5 },
+  roadmap: { guide: 1, prophecy: 0.6, travel: 0.5 },
+  goal: { fate: 0.5, guide: 0.5, strength: 0.4 },
+  approv: { justice: 0.8, gate: 0.7, order: 0.6 },
+  expense: { wealth: 0.9, record: 0.6, balance: 0.4 },
+  receipt: { record: 0.9, wealth: 0.6 },
+  tax: { wealth: 0.8, justice: 0.5, order: 0.4 },
+  account: { record: 0.8, wealth: 0.6 },
+  spend: { wealth: 1, balance: 0.5 },
+  warn: { guard: 0.8, messenger: 0.6, prophecy: 0.4 },
+  card: { wealth: 0.7, trade: 0.6 },
+  transaction: { trade: 1, wealth: 0.7, record: 0.5 },
+  gold: { wealth: 1, sun: 0.3 },
+  treasure: { wealth: 1, storage: 0.7 },
+  customer: { trade: 0.6, connection: 0.4 },
+  invite: { gate: 0.8, messenger: 0.7, family: 0.4 },
+  waitlist: { gate: 0.8, time: 0.7, order: 0.6 },
+  beta: { change: 0.5, creation: 0.5, gate: 0.3 },
+  remind: { memory: 1, time: 0.7, messenger: 0.5 },
+  habit: { order: 0.7, time: 0.5, strength: 0.4 },
+  undo: { time: 0.8, rebirth: 0.8, change: 0.5 },
+  accident: { chaos: 0.7, protection: 0.5 },
+  dead: { death: 1, underworld: 0.5 },
+  deadline: { time: 1, fate: 0.5 },
+  campaign: { messenger: 0.7, war: 0.5, speech: 0.4 },
+  kill: { death: 0.8, war: 0.4 },
+  zombie: { death: 0.6, rebirth: 0.6 },
+  parse: { language: 0.8, knowledge: 0.6, sight: 0.4 },
+  pars: { language: 0.8, knowledge: 0.6, sight: 0.4 },
+  pdf: { writing: 0.8, record: 0.7 },
+  code: { craft: 0.8, language: 0.7, writing: 0.5 },
+  grpc: { messenger: 0.8, connection: 0.6 },
+  microservice: { connection: 0.6, craft: 0.4 },
+  realtime: { speed: 1, time: 0.5 },
+  multiplayer: { connection: 0.8, war: 0.4, family: 0.3 },
+  detect: { sight: 1, hunt: 0.7, guard: 0.5 },
+  resiz: { change: 0.9, craft: 0.4 },
+  wearable: { craft: 0.5, healing: 0.4 },
+  kitchen: { home: 0.8, fire: 0.7, harvest: 0.5 },
+  cook: { fire: 0.8, harvest: 0.6, craft: 0.5 },
+  mentor: { guide: 1, wisdom: 0.9, knowledge: 0.5 },
+  teach: { knowledge: 1, guide: 0.8, wisdom: 0.7 },
+  senior: { wisdom: 0.7 },
+  hike: { travel: 1, nature: 0.8, earth: 0.5 },
+  hiking: { travel: 1, nature: 0.8, earth: 0.5 },
+  trail: { travel: 0.9, guide: 0.6, nature: 0.6 },
+  trip: { travel: 1 },
+  mountain: { earth: 0.8, strength: 0.5 },
+  camp: { nature: 0.7, fire: 0.4, travel: 0.4 },
+  move: { travel: 0.7, change: 0.6 },
+  playlist: { music: 1, order: 0.4 },
+  song: { music: 1 },
+  meeting: { connection: 0.8, speech: 0.6, time: 0.4 },
+  freelanc: { craft: 0.6, travel: 0.4, wealth: 0.4 },
+  garden: { nature: 1, harvest: 0.8, earth: 0.6 },
+  plant: { nature: 1, harvest: 0.7 },
+  seed: { harvest: 1, creation: 0.6, nature: 0.5 },
+  grow: { harvest: 0.8, nature: 0.6, strength: 0.4 },
+  flower: { beauty: 0.8, nature: 0.8 },
+  animal: { animals: 1, nature: 0.5 },
+  dog: { animals: 1, guard: 0.5, family: 0.4 },
+  cat: { animals: 1, home: 0.5 },
+  horse: { animals: 1, travel: 0.6, speed: 0.5 },
+  bird: { animals: 1, sky: 0.7 },
+  wolf: { animals: 1, hunt: 0.6, guide: 0.4 },
+  fox: { animals: 1, trickery: 0.7 },
+  owl: { animals: 1, wisdom: 0.8, night: 0.5 },
+  raven: { animals: 1, messenger: 0.7, knowledge: 0.5 },
+  snake: { animals: 1, change: 0.5, magic: 0.4 },
+  serpent: { animals: 1, change: 0.5, magic: 0.4 },
+  story: { speech: 0.8, writing: 0.8, memory: 0.5 },
+  book: { writing: 0.8, knowledge: 0.7 },
+  read: { knowledge: 0.8, writing: 0.6 },
+  speak: { speech: 1 },
+  talk: { speech: 1, connection: 0.4 },
+  news: { messenger: 1, knowledge: 0.5 },
+  feed: { messenger: 0.7, harvest: 0.4 },
+  camera: { sight: 1, light: 0.6 },
+  screen: { sight: 0.7, light: 0.4 },
+  share: { connection: 0.9, trade: 0.4, family: 0.3 },
+  friend: { connection: 0.8, love: 0.5, family: 0.5 },
+  heart: { love: 0.8, healing: 0.4 },
+  morning: { light: 1, sun: 0.6, time: 0.4 },
+  dawn: { light: 1, sun: 0.6, time: 0.4 },
+  evening: { night: 0.8, time: 0.4 },
+  growth: { harvest: 0.7, strength: 0.6, change: 0.5 },
+  play: { art: 0.6, luck: 0.5, trickery: 0.3 },
+  puzzle: { trickery: 0.7, wisdom: 0.6 },
 };
 
 // Tag names themselves also count as keywords ("protection" → protection).
@@ -427,37 +532,94 @@ for (const tag of TAGS) {
 
 const KEY_LIST = Object.keys(KEYWORDS);
 
+// Words that say what *form* a thing takes rather than what it's about.
+// They still count, but only a little, so "a tool that watches spend" is
+// about watching and money, not about tools.
+const GENERIC = new Set([
+  'tool', 'app', 'application', 'platform', 'library', 'service', 'system',
+  'engine', 'server', 'framework', 'product', 'feature', 'team', 'bot', 'sdk',
+  'cli', 'site', 'website', 'web', 'mobile', 'internal', 'layer', 'project',
+  'solution', 'module', 'component', 'manager', 'management', 'helper',
+  'utility', 'kit', 'suite', 'api', 'thing', 'new', 'simple', 'small',
+]);
+const GENERIC_WEIGHT = 0.2;
+
+const STOP = new Set([
+  'that', 'this', 'with', 'from', 'into', 'when', 'which', 'every', 'each',
+  'your', 'their', 'them', 'they', 'have', 'make', 'using', 'used', 'between',
+  'over', 'about', 'like', 'more', 'most', 'some', 'very', 'just', 'also',
+  'than', 'then', 'what', 'where', 'will', 'would', 'could', 'should', 'been',
+  'being', 'only', 'other', 'such', 'help', 'helps', 'want', 'need', 'lets',
+  'keep', 'keeps', 'gets', 'give', 'gives', 'automatically', 'across', 'after',
+  'before', 'without', 'within', 'they', 'thing', 'things', 'people', 'users',
+]);
+
 export function tokenize(text) {
   return (text || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/real[\s-]time/g, 'realtime')
     .match(/[a-z0-9/]+/g) || [];
+}
+
+const SUFFIXES = ['ations', 'ation', 'ments', 'ment', 'ings', 'ing', 'ers', 'ies', 'er', 'es', 'ed', 'ly', 's'];
+
+/** Light suffix stripping: "watering" → "water", "libraries" → "library". */
+export function stem(word) {
+  for (const suf of SUFFIXES) {
+    if (word.length - suf.length >= 3 && word.endsWith(suf)) {
+      if (suf === 'ies') return word.slice(0, -3) + 'y';
+      return word.slice(0, -suf.length);
+    }
+  }
+  return word;
+}
+
+function keysFor(tok) {
+  const forms = tok === stem(tok) ? [tok] : [tok, stem(tok)];
+  const matched = new Set();
+  for (const key of KEY_LIST) {
+    for (const form of forms) {
+      if (key.length >= 4 ? form.startsWith(key) : form === key) { matched.add(key); break; }
+    }
+  }
+  // Drop keys that are prefixes of other matched keys ("log" vs "logging").
+  return [...matched].filter(k => ![...matched].some(o => o !== k && o.startsWith(k)));
+}
+
+// Words from each figure's own story, for matching descriptions directly
+// ("weaving" → Mokosh, "bridge" → Bifröst, "horse" → Sleipnir).
+const STORY_WORDS = new Map();
+function storyWords(figure) {
+  let set = STORY_WORDS.get(figure.n);
+  if (!set) {
+    set = new Set(tokenize(figure.d).filter(w => w.length >= 4 && !STOP.has(w)).map(stem));
+    STORY_WORDS.set(figure.n, set);
+  }
+  return set;
 }
 
 /**
  * Turn a description into weighted concepts.
- * Returns { weights: {tag: 0..1}, hits: [{word, tags}] }.
+ * Returns { weights: {tag: 0..1}, hits: [{word, tags}], words: [stems] }.
  */
 export function conceptsFor(prompt) {
   const tokens = tokenize(prompt);
   const raw = {};
   const hits = [];
+  const words = [];
   for (const tok of tokens) {
-    const matched = new Set();
-    for (const key of KEY_LIST) {
-      const isMatch = key.length >= 4 ? tok.startsWith(key) : tok === key;
-      if (!isMatch) continue;
-      // Prefer the most specific key: skip shorter keys that are prefixes of a longer match.
-      matched.add(key);
-    }
-    // Drop keys that are prefixes of other matched keys ("log" vs "logging").
-    const keys = [...matched].filter(k => ![...matched].some(o => o !== k && o.startsWith(k)));
+    const base = stem(tok);
+    const generic = GENERIC.has(tok) || GENERIC.has(base);
+    if (!generic && tok.length >= 4 && !STOP.has(tok)) words.push(base);
+    const keys = keysFor(tok);
     if (!keys.length) continue;
+    const scale = generic ? GENERIC_WEIGHT : 1;
     const tags = new Set();
     for (const key of keys) {
       for (const [tag, w] of Object.entries(KEYWORDS[key])) {
-        raw[tag] = (raw[tag] || 0) + w;
+        raw[tag] = (raw[tag] || 0) + w * scale;
         tags.add(tag);
       }
     }
@@ -466,29 +628,35 @@ export function conceptsFor(prompt) {
   const max = Math.max(0, ...Object.values(raw));
   const weights = {};
   if (max > 0) for (const [t, w] of Object.entries(raw)) weights[t] = w / max;
-  return { weights, hits };
+  return { weights, hits, words: [...new Set(words)] };
 }
 
 /**
- * Relatedness 0..100 of a figure to the concepts, plus which concepts matched.
- * A figure that matches the prompt's three strongest concepts scores 100.
+ * Relatedness 0..100 of a figure to the concepts, plus what matched.
+ * A figure whose themes cover the prompt's three strongest concepts scores 100;
+ * words shared with the figure's own story add a bonus.
  */
 export function relatedness(figure, concepts) {
   const w = concepts.weights;
   const sorted = Object.values(w).sort((a, b) => b - a);
-  if (!sorted.length) return { score: null, matched: [] };
-  const denom = sorted.slice(0, 3).reduce((a, b) => a + b, 0);
-  let raw = 0;
+  const story = storyWords(figure);
+  const storyHits = (concepts.words || []).filter(x => story.has(x));
+  if (!sorted.length && !storyHits.length) return { score: null, matched: [], story: [] };
+
+  let ratio = 0;
   const matched = [];
-  for (const t of figure.t) {
-    if (w[t]) {
-      raw += w[t];
-      matched.push({ tag: t, weight: w[t] });
+  if (sorted.length) {
+    const denom = sorted.slice(0, 3).reduce((a, b) => a + b, 0);
+    let raw = 0;
+    for (const t of figure.t) {
+      if (w[t]) { raw += w[t]; matched.push({ tag: t, weight: w[t] }); }
     }
+    ratio = raw / denom;
   }
+  ratio += Math.min(0.5, 0.3 * storyHits.length);
   matched.sort((a, b) => b.weight - a.weight);
-  const score = Math.round(100 * Math.sqrt(Math.min(1, raw / denom)));
-  return { score, matched: matched.map(m => m.tag) };
+  const score = Math.round(100 * Math.sqrt(Math.min(1, ratio)));
+  return { score, matched: matched.map(m => m.tag), story: storyHits };
 }
 
 export function relatednessLabel(score) {
@@ -500,29 +668,33 @@ export function relatednessLabel(score) {
   return 'Pure vibes';
 }
 
+/** All figures in a pool, best fit first (ties broken randomly). */
+export function rank(prompt, { culture = null, exclude = new Set(), rng = Math.random } = {}) {
+  const concepts = conceptsFor(prompt);
+  return FIGURES
+    .filter(f => (!culture || f.c === culture) && !exclude.has(f.n))
+    .map(f => ({ f, r: relatedness(f, concepts), tie: rng() }))
+    .sort((a, b) => ((b.r.score ?? 0) - (a.r.score ?? 0)) || (a.tie - b.tie));
+}
+
 /**
- * Pick a figure.
+ * Pick a figure: the best remaining fit, with a little variety among names
+ * that fit almost as well. Each "Another one" (names added to exclude) walks
+ * further down the ranking rather than jumping to random names.
  * opts: { prompt, culture (id or null for any), exclude: Set of names, rng }
  */
 export function pickName({ prompt = '', culture = null, exclude = new Set(), rng = Math.random } = {}) {
   const concepts = conceptsFor(prompt);
-  let pool = FIGURES.filter(f => (!culture || f.c === culture));
-  const fresh = pool.filter(f => !exclude.has(f.n));
-  if (fresh.length) pool = fresh; // once everything's been shown, start over
+  let ranked = rank(prompt, { culture, exclude, rng });
+  if (!ranked.length) ranked = rank(prompt, { culture, rng }); // shown them all: start over
 
-  const scored = pool.map(f => ({ f, r: relatedness(f, concepts) }));
-  const hasConcepts = Object.keys(concepts.weights).length > 0;
-
+  const best = ranked[0].r.score;
   let candidates;
-  if (!hasConcepts) {
-    candidates = scored.map(s => ({ ...s, weight: 1 }));
+  if (best === null || best === 0) {
+    candidates = ranked.map(s => ({ ...s, weight: 1 }));
   } else {
-    scored.sort((a, b) => b.r.score - a.r.score);
-    const k = culture ? 5 : 10;
-    // Stay close to the best fit so "Another one" offers variety, not weak matches.
-    const best = scored[0].r.score;
-    const top = scored.slice(0, k).filter(s => s.r.score >= best - 25);
-    candidates = top.map(s => ({ ...s, weight: Math.pow(s.r.score + 5, 3) }));
+    const close = ranked.filter(s => s.r.score >= best - 6).slice(0, 4);
+    candidates = close.map(s => ({ ...s, weight: Math.pow(s.r.score + 5, 4) }));
   }
 
   const total = candidates.reduce((a, c) => a + c.weight, 0);
@@ -533,6 +705,17 @@ export function pickName({ prompt = '', culture = null, exclude = new Set(), rng
   }
   const last = candidates[candidates.length - 1];
   return { figure: last.f, relatedness: last.r, concepts };
+}
+
+/**
+ * If the pick is a loose fit and another mythology has a clearly better one, return it.
+ */
+export function betterElsewhere(prompt, { culture, score, exclude = new Set(), margin = 20 } = {}) {
+  // Only when the pick is a loose fit (below "Strong link").
+  if (!culture || score === null || score >= 55) return null;
+  const top = rank(prompt, { exclude }).find(s => s.f.c !== culture);
+  if (top && top.r.score !== null && top.r.score - score >= margin) return top;
+  return null;
 }
 
 export function randomCulture(rng = Math.random) {

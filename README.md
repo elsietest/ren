@@ -9,7 +9,13 @@ naming, pick a mythology, and ren finds a figure whose story fits, along with:
 - **Relatedness score**: how well the figure's themes match what you described,
   with the shared themes listed.
 
-**Surprise me** skips the mythology picker and pulls from any culture.
+**Surprise me** skips the mythology picker and pulls from any culture, picking
+the best fit across all of them when you've described something.
+
+Suggestions aim to be conceptually related: ren picks the best-fitting figure
+in the chosen mythology (with a little variety among near-equal fits), and each
+**Another one** moves down the ranking. If the chosen mythology only has a loose
+fit, ren points to a closer match in another one.
 
 In ancient Egypt, a person's *ren* was their name, a part of the soul that lived
 on as long as it was spoken.
@@ -21,7 +27,7 @@ It's a static site with no build step and no dependencies.
 | File | What it does |
 | --- | --- |
 | `data.js` | ~200 figures from 12 mythologies, each tagged with themes (messenger, memory, guard, forge…) |
-| `engine.js` | Maps software words in your description to themes, scores figures, picks names, computes scores |
+| `engine.js` | Maps words in your description to themes (with light stemming, and generic words like *tool* or *app* down-weighted), matches words against each figure's story, ranks and picks names, computes scores |
 | `app.js` | UI: culture picker, generation, GitHub/npm lookups, shortlist and history |
 | `engine.test.mjs` | Tests for the dataset and engine |
 

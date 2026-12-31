@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   TAGS, FIGURES, CULTURES, conceptsFor, relatedness, pickName,
-  slugify, countScore, uniquenessScore,
+  slugify, countScore, uniquenessScore, stem, rank, betterElsewhere,
 } from './engine.js';
 
 test('every figure uses known tags and cultures, names are unique', () => {
@@ -68,4 +68,40 @@ test('slugify and uniqueness', () => {
   assert.equal(uniquenessScore({}), null);
   assert.ok(uniquenessScore({ github: 3, npm: 0, npmExact: false }) > 80);
   assert.ok(uniquenessScore({ github: 50000, npm: 900, npmExact: true }) < 30);
+});
+
+test('stemming lets word forms match', () => {
+  assert.equal(stem('watering'), 'water');
+  assert.equal(stem('libraries'), 'library');
+  assert.ok(conceptsFor('watering plants').weights.water > 0);
+});
+
+test('generic words like tool or library do not drown out the subject', () => {
+  const w = conceptsFor('library to throttle outbound requests').weights;
+  assert.ok(w.gate > w.knowledge, JSON.stringify(w));
+  const t = conceptsFor('tool that watches cloud spend').weights;
+  assert.ok(t.wealth > t.craft && t.sight > t.craft, JSON.stringify(t));
+});
+
+test('words in a figure story count toward relatedness', () => {
+  const sleipnir = FIGURES.find(f => f.n === 'Sleipnir');
+  const r = relatedness(sleipnir, conceptsFor('eight legged horse'));
+  assert.ok(r.story.includes('horse'));
+  assert.ok(r.score >= 55);
+});
+
+test('picks stay close to the best fit and walk down the ranking', () => {
+  const prompt = 'backup service that snapshots databases hourly';
+  const best = rank(prompt, { culture: 'greek' })[0].r.score;
+  for (let i = 0; i < 30; i++) {
+    assert.ok(pickName({ prompt, culture: 'greek' }).relatedness.score >= best - 6);
+  }
+  const ranked = rank(prompt, { culture: 'greek' });
+  for (let i = 1; i < ranked.length; i++) assert.ok(ranked[i - 1].r.score >= ranked[i].r.score);
+});
+
+test('betterElsewhere only speaks up for loose fits', () => {
+  assert.equal(betterElsewhere('sleep tracking', { culture: 'aztec', score: 76 }), null);
+  const alt = betterElsewhere('a password manager for teams', { culture: 'aztec', score: 21 });
+  assert.ok(alt && alt.f.c !== 'aztec' && alt.r.score >= 41);
 });
