@@ -1,0 +1,16 @@
+# Chainguard Checks: https://www.chainguard.dev/docs/chainguard/checks
+# Runs on every pull request to main, in a fresh microVM.
+version: 1
+environment:
+  packages: [nodejs-22]
+checks:
+  syntax:
+    steps:
+      - name: engine
+        cmd: node --check engine.js
+      - name: data
+        cmd: node --check data.js
+      - name: app
+        cmd: node --check app.js
+  test:
+    cmd: node --test

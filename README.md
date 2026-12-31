@@ -49,6 +49,8 @@ Then open http://localhost:8000. (ES modules don't load from `file://`.)
 node --test
 ```
 
+On every pull request to `main`, [Chainguard Checks](https://www.chainguard.dev/docs/chainguard/checks) checks the syntax of each script and runs the tests. The checks are defined in [`.chainguard/ci.yaml`](.chainguard/ci.yaml).
+
 ## Add a figure or a keyword
 
 - Figures: add an entry to `FIGURES` in `data.js` using tags from `TAGS`.
